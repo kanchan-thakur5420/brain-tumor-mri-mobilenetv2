@@ -292,7 +292,7 @@ finetuned_scores = [
 x = np.arange(len(metrics))
 width = 0.35
 
-plt.figure(figsize=(9, 5))
+plt.figure(figsize=(11, 5))
 
 bars1 = plt.bar(
     x - width / 2,
@@ -313,7 +313,11 @@ plt.xlabel("Evaluation Metric")
 plt.title("Frozen vs Fine-Tuned MobileNetV2")
 plt.xticks(x, metrics)
 plt.ylim(0, 1.0)
-plt.legend()
+
+plt.legend(
+    loc="upper left",
+    bbox_to_anchor=(1.01, 1)
+)
 
 for bar in bars1:
     height = bar.get_height()
@@ -323,7 +327,7 @@ for bar in bars1:
         f"{height * 100:.2f}%",
         ha="center",
         va="bottom",
-        fontsize=8
+        fontsize=9
     )
 
 for bar in bars2:
@@ -334,14 +338,17 @@ for bar in bars2:
         f"{height * 100:.2f}%",
         ha="center",
         va="bottom",
-        fontsize=8
+        fontsize=9
     )
 
-plt.tight_layout()
+plt.tight_layout(rect=[0, 0, 0.82, 1])
+
 plt.savefig(
     "figures/model_comparison.png",
-    dpi=300
+    dpi=300,
+    bbox_inches="tight"
 )
+
 plt.close()
 
 results = pd.DataFrame({
